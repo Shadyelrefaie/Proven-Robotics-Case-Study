@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proven Robotics — Copywriting Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --surface2: #f1efe9;
+    --border: #e2dfd6;
+    --accent: #1a5cff;
+    --accent-dim: rgba(26,92,255,0.06);
+    --accent-mid: rgba(26,92,255,0.15);
+    --ink: #0d0d14;
+    --muted: #8a8880;
+    --text: #3d3d3d;
+    --green: #1a9e6e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(248,247,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .topbar-brand span { color: var(--accent); }
+
+  .topbar-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 2px;
+    background: var(--surface);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px clamp(24px, 6vw, 80px) 80px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    bottom: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(26,92,255,0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 1100px; }
+
+  .mono-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .mono-label::before { content: '//'; color: var(--muted); }
+
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(40px, 6.5vw, 86px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  h1 .dim { color: var(--muted); font-style: italic; }
+  h1 .accent-text { color: var(--accent); }
+
+  .hero-sub {
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: var(--muted);
+    max-width: 480px;
+    margin: 28px 0 52px;
+    line-height: 1.65;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 860px;
+  }
+
+  .hero-stat {
+    flex: 1;
+    min-width: 155px;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .hero-stat:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+
+  .hero-stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .hero-stat:hover::before { opacity: 1; }
+
+  .hero-stat .num {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(26px, 3vw, 34px);
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .hero-stat .num .a { color: var(--accent); }
+  .hero-stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: clamp(56px, 7vw, 96px) clamp(24px, 6vw, 80px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sec-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 44px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .sec-header .num { color: var(--accent); }
+  .sec-header::after { content: ''; flex: 1; max-width: 180px; height: 1px; background: var(--border); }
+
+  /* ── CONTEXT ── */
+  .context-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .context-layout h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(22px, 2.5vw, 32px);
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .context-layout p { font-size: 14px; color: var(--text); margin-bottom: 14px; line-height: 1.75; }
+
+  .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+
+  .pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-mid);
+    color: var(--accent);
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .scope-block {
+    background: var(--ink);
+    border-radius: 6px;
+    padding: 32px;
+  }
+
+  .scope-block h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 22px;
+  }
+
+  .scope-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+
+  .scope-list li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .scope-list li::before { content: '›'; position: absolute; left: 0; color: var(--accent); }
+
+  /* ── CHALLENGES ── */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .challenge-card {
+    background: var(--surface);
+    padding: 30px 26px;
+    transition: background 0.2s;
+  }
+
+  .challenge-card:hover { background: var(--surface2); }
+
+  .challenge-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    color: var(--border);
+    margin-bottom: 14px;
+    line-height: 1;
+  }
+
+  .challenge-card h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .challenge-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── COPY WORK ── */
+  .copy-intro {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(20px, 2.5vw, 28px);
+    color: var(--ink);
+    max-width: 660px;
+    line-height: 1.4;
+    margin-bottom: 48px;
+  }
+
+  .copy-intro strong { color: var(--accent); }
+
+  .work-rows { display: flex; flex-direction: column; gap: 1px; background: var(--border); border-radius: 6px; overflow: hidden; }
+
+  .work-row {
+    background: var(--surface);
+    padding: 26px 34px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 40px;
+    align-items: start;
+    transition: background 0.2s;
+  }
+
+  .work-row:hover { background: var(--surface2); }
+
+  .work-channel {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .platform-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .work-desc h4 { font-size: 14px; color: var(--ink); margin-bottom: 6px; font-weight: 600; }
+  .work-desc p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── AB TEST ── */
+  .ab-section {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 36px;
+    margin-top: 36px;
+  }
+
+  .ab-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ab-header::after { content: ''; flex: 1; max-width: 120px; height: 1px; background: var(--border); }
+
+  .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+
+  .ab-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px;
+    background: var(--surface);
+    position: relative;
+  }
+
+  .ab-card.winner { border-color: rgba(26,92,255,0.3); background: var(--accent-dim); }
+
+  .ab-badge {
+    position: absolute;
+    top: -1px; right: 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 0 0 3px 3px;
+  }
+
+  .ab-card .ver {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px;
+    color: var(--border);
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+
+  .ab-card.winner .ver { color: var(--accent); }
+  .ab-card p { font-size: 13px; color: var(--text); margin-bottom: 10px; line-height: 1.55; }
+
+  .ab-outcome {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .ab-card.winner .ab-outcome { color: var(--accent); }
+  .ab-note { font-size: 13px; color: var(--muted); line-height: 1.6; font-style: italic; }
+
+  /* ── RESULTS ── */
+  .results-section { background: var(--surface); }
+
+  .results-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 52px;
+    align-items: center;
+  }
+
+  .results-headline {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(22px, 3vw, 38px);
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .results-headline .hl { color: var(--accent); }
+  .results-note { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .viz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* Gauge */
+  .gauge-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .gauge-wrap { position: relative; flex-shrink: 0; }
+  .gauge-svg { display: block; }
+
+  .gauge-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gauge-value {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .gauge-value .a { color: var(--accent); }
+
+  .gauge-sublabel {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+  }
+
+  .gauge-info h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .gauge-info p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* Bar card */
+  .bar-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+  }
+
+  .bar-card-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+
+  .bar-rows { display: flex; flex-direction: column; gap: 16px; }
+
+  .bar-meta { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .bar-label { font-size: 12px; color: var(--text); font-weight: 500; }
+  .bar-val { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--ink); }
+
+  .bar-track { height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bar-fill.green { background: var(--green); }
+
+  /* Metric cards */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .metric-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .metric-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+
+  .metric-card .m-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .metric-card .m-value {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(28px, 3.2vw, 40px);
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .metric-card .m-value .a { color: var(--accent); }
+  .metric-card .m-sub { font-size: 11px; color: var(--muted); }
+
+  /* ── COLLAB ── */
+  .collab-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .collab-layout h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .collab-layout p { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 12px; }
+
+  .flow-steps { display: flex; flex-direction: column; }
+
+  .flow-step {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .flow-step:last-child { border-bottom: none; }
+
+  .step-index {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 26px;
+    padding-top: 2px;
+  }
+
+  .step-content h5 { font-size: 14px; color: var(--ink); margin-bottom: 3px; font-weight: 600; }
+  .step-content p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 36px clamp(24px, 6vw, 80px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-brand { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--ink); }
+  .footer-brand span { color: var(--accent); }
+
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .context-layout, .results-intro, .collab-layout, .ab-grid, .viz-grid { grid-template-columns: 1fr; }
+    .work-row { grid-template-columns: 1fr; gap: 8px; }
+    .metric-row { grid-template-columns: 1fr 1fr; }
+    .hero-stats { flex-direction: column; }
+    .topbar { padding: 14px 20px; }
+    .gauge-card { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-brand">Shady El-Refaie <span>/ Case Study</span></span>
+  <span class="topbar-tag">Paid Copy · B2B</span>
+</div>
+
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-inner">
+    <div class="mono-label">Proven Robotics · Saudi Arabia · 2024</div>
+    <h1>
+      Writing copy that turns<br>
+      <span class="accent-text">niche B2B clicks</span><br>
+      <span class="dim">into qualified leads.</span>
+    </h1>
+    <p class="hero-sub">
+      A year-long paid campaign across Meta, LinkedIn, and Google. My job was the copy: attract the right people, filter out the rest.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num"><span class="a">1,540</span></span>
+        <span class="lbl">Qualified leads</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">637K</span>
+        <span class="lbl">Total reach</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">1.9M</span>
+        <span class="lbl">Impressions</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num"><span class="a">$1.70</span></span>
+        <span class="lbl">Cost per click</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="sec-header"><span class="num">01</span> Context</div>
+  <div class="context-layout">
+    <div>
+      <h2>Robotics is a hard sell. Small audience, long decision cycle, expensive clicks.</h2>
+      <p>Proven Robotics serves manufacturing, healthcare, hospitality, and retail. The buyers are senior, specific, and skeptical. The campaign ran for a full year across three platforms. My role was every headline, body line, CTA, and lead form question.</p>
+      <div class="pill-list">
+        <span class="pill">Meta Ads</span>
+        <span class="pill">LinkedIn Ads</span>
+        <span class="pill">Google Ads</span>
+        <span class="pill">A/B Testing</span>
+        <span class="pill">Awareness Campaigns</span>
+        <span class="pill">Conversion Campaigns</span>
+      </div>
+    </div>
+    <div class="scope-block">
+      <h3>// My scope</h3>
+      <ul class="scope-list">
+        <li>Conversion copy across Meta, LinkedIn, Google</li>
+        <li>A/B testing headlines, body copy, CTAs</li>
+        <li>Pre-qualification questions for lead forms</li>
+        <li>Testing multiple creative angles per campaign</li>
+        <li>Coordinating with the media buyer on performance</li>
+        <li>Aligning copy with creative team visuals</li>
+        <li>Weekly iteration based on results</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="sec-header"><span class="num">02</span> The challenges</div>
+  <div class="challenges-grid">
+    <div class="challenge-card">
+      <div class="challenge-num">01</div>
+      <h4>Niche audience</h4>
+      <p>Decision-makers in robotics are a thin slice of any pool. Copy had to self-select the right people before the algorithm could.</p>
+    </div>
+    <div class="challenge-card">
+      <div class="challenge-num">02</div>
+      <h4>Lead quality</h4>
+      <p>Volume is useless if leads don't convert. The goal was attracting people with real intent, not curious clicks.</p>
+    </div>
+    <div class="challenge-card">
+      <div class="challenge-num">03</div>
+      <h4>Form friction</h4>
+      <p>Getting a senior buyer to fill out a form in a B2B context takes more than a good ad. The copy had to carry them past the hesitation.</p>
+    </div>
+    <div class="challenge-card">
+      <div class="challenge-num">04</div>
+      <h4>Three different platforms</h4>
+      <p>LinkedIn, Meta, and Google each require a different tone and format. The message had to stay consistent while the execution shifted.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="sec-header"><span class="num">03</span> The copy work</div>
+  <p class="copy-intro">
+    Each <span style="color:var(--accent)">platform</span> needed its own <span style="color:var(--accent)">version</span> of the same argument.
+  </p>
+
+  <div class="work-rows">
+    <div class="work-row">
+      <div class="work-channel"><span class="platform-dot"></span>LinkedIn</div>
+      <div class="work-desc">
+        <h4>Decision-maker copy</h4>
+        <p>Reached C-suite and ops managers in target industries. Every headline framed a real operational cost or pressure, not a product feature.</p>
+      </div>
+    </div>
+    <div class="work-row">
+      <div class="work-channel"><span class="platform-dot"></span>Meta</div>
+      <div class="work-desc">
+        <h4>Cold and retargeting copy</h4>
+        <p>Cold audiences got a fast brand introduction. Warm audiences got a push toward the next step. Two different jobs, two different copy approaches.</p>
+      </div>
+    </div>
+    <div class="work-row">
+      <div class="work-channel"><span class="platform-dot"></span>Google</div>
+      <div class="work-desc">
+        <h4>Search intent copy</h4>
+        <p>Highest-intent traffic in the mix. Copy matched the search language, surfaced the clearest differentiator, and pushed for the click.</p>
+      </div>
+    </div>
+    <div class="work-row">
+      <div class="work-channel"><span class="platform-dot"></span>Lead Forms</div>
+      <div class="work-desc">
+        <h4>Pre-qualification copy</h4>
+        <p>Form questions were as strategic as the ads. Each one filtered low-intent clicks before they reached the sales team.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ab-section">
+    <div class="ab-header">// A/B test: iKitbot ONE S55 - Meta</div>
+    <div class="ab-grid">
+      <div class="ab-card winner">
+        <div class="ab-badge">Winner</div>
+        <div class="ver">A</div>
+        <p style="font-size:11px;font-family:'Space Mono',monospace;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">English copy</p>
+        <p style="font-size:14px;color:var(--ink);font-weight:600;margin-bottom:8px">"Tired of manual cleaning in large spaces? Let iKitbot ONE S55 handle everything."</p>
+        <p style="font-size:13px;color:var(--text)">"It sweeps, vacuums, disinfects, and self-cleans quietly."</p>
+      </div>
+      <div class="ab-card winner">
+        <div class="ab-badge">Winner</div>
+        <div class="ver">B</div>
+        <p style="font-size:11px;font-family:'Space Mono',monospace;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">Arabic copy</p>
+        <div dir="rtl" style="text-align:right">
+          <p style="font-size:14px;color:var(--ink);font-weight:600;margin-bottom:8px">"تنظيف المساحات الواسعة أسهل مع iKitbot ONE S55"</p>
+          <p style="font-size:13px;color:var(--text)">"حل متكامل يهتم بكل التفاصيل بكفاءة ودقة، أداء مثالي عن الطرق التقليدية"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section results-section fade-in">
+  <div class="sec-header"><span class="num">04</span> Results</div>
+
+  <div class="results-intro">
+    <div>
+      <h2 class="results-headline">1,540 qualified leads.<br>One year.<br><span class="hl">$1.70 per click.</span></h2>
+    </div>
+    <div>
+      <p class="results-note">Pre-qualification copy made sure the filter happened before the sales team got involved. The leads that came through were worth following up on.</p>
+    </div>
+  </div>
+
+  <div class="metric-row" style="margin-bottom:16px;">
+    <div class="metric-card">
+      <span class="m-label">Leads generated</span>
+      <span class="m-value"><span class="a">1,540</span></span>
+      <span class="m-sub">Pre-qualified</span>
+    </div>
+    <div class="metric-card">
+      <span class="m-label">Total reach</span>
+      <span class="m-value">637K</span>
+      <span class="m-sub">All platforms</span>
+    </div>
+    <div class="metric-card">
+      <span class="m-label">Impressions</span>
+      <span class="m-value">1.9M</span>
+      <span class="m-sub">CPM $10.10</span>
+    </div>
+  </div>
+
+  <div class="viz-grid">
+    <div class="gauge-card">
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="44" fill="none" stroke="#e2dfd6" stroke-width="9"/>
+          <circle cx="55" cy="55" r="44" fill="none" stroke="#1a5cff" stroke-width="9"
+            stroke-dasharray="276.5" stroke-dashoffset="276.5"
+            stroke-linecap="round"
+            transform="rotate(-90 55 55)"
+            id="ctr-ring"
+            style="transition: stroke-dashoffset 1.6s cubic-bezier(0.16,1,0.3,1)"/>
+        </svg>
+        <div class="gauge-center">
+          <span class="gauge-value"><span class="a">0.59</span></span>
+          <span class="gauge-sublabel">CTR %</span>
+        </div>
+      </div>
+      <div class="gauge-info">
+        <h4>Click-through rate</h4>
+        <p>0.59% CTR in a niche B2B vertical. Most B2B tech benchmarks sit below 0.5%, so this reflects strong copy-audience fit.</p>
+      </div>
+    </div>
+
+    <div class="bar-card">
+      <div class="bar-card-title">// Reach by platform (estimated)</div>
+      <div class="bar-rows">
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">Meta</span><span class="bar-val">~55%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="55%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">LinkedIn</span><span class="bar-val">~30%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="30%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">Google</span><span class="bar-val">~15%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="15%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="viz-grid">
+    <div class="bar-card">
+      <div class="bar-card-title">// Cost efficiency</div>
+      <div class="bar-rows">
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">Cost per click</span><span class="bar-val">$1.70</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="28%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">CPM</span><span class="bar-val">$10.10</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="42%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">Total link clicks</span><span class="bar-val">11,368</span></div>
+          <div class="bar-track"><div class="bar-fill green" data-width="72%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gauge-card">
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="44" fill="none" stroke="#e2dfd6" stroke-width="9"/>
+          <circle cx="55" cy="55" r="44" fill="none" stroke="#1a9e6e" stroke-width="9"
+            stroke-dasharray="276.5" stroke-dashoffset="276.5"
+            stroke-linecap="round"
+            transform="rotate(-90 55 55)"
+            id="conv-ring"
+            style="transition: stroke-dashoffset 1.6s cubic-bezier(0.16,1,0.3,1)"/>
+        </svg>
+        <div class="gauge-center">
+          <span class="gauge-value" style="font-size:18px"><span style="color:var(--green)">13.5%</span></span>
+          <span class="gauge-sublabel">Click to lead</span>
+        </div>
+      </div>
+      <div class="gauge-info">
+        <h4>Click-to-lead rate</h4>
+        <p>1,540 leads from 11,368 clicks. A 13.5% conversion rate on high-friction B2B forms, driven by pre-qualification copy at the form level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="sec-header"><span class="num">05</span> How it worked</div>
+  <div class="collab-layout">
+    <div>
+      <h2>Copy works when the whole team is pointing the same direction.</h2>
+      <p>Working closely with the media buyer and creative team, I led the full content creation process: developing angles, writing across platforms, and testing concepts against real objectives. Each brief was a different problem to solve, and the copy had to fit the strategy, the platform, and the audience simultaneously.</p>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="step-index">01</span>
+        <div class="step-content">
+          <h5>Brief from media buyer</h5>
+          <p>Audience, platform, budget, and objective per cycle.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-index">02</span>
+        <div class="step-content">
+          <h5>Multiple copy angles written</h5>
+          <p>Problem-led, outcome-led, competitive. Always more than one to test.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-index">03</span>
+        <div class="step-content">
+          <h5>Align with creative team</h5>
+          <p>Visual and copy hooks reviewed together. If they pull in different directions, both lose.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-index">04</span>
+        <div class="step-content">
+          <h5>Launch and track</h5>
+          <p>Live campaigns reviewed weekly. Scale what works, cut what doesn't.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <span class="step-index">05</span>
+        <div class="step-content">
+          <h5>Feed insights into next round</h5>
+          <p>Every test result informed the next brief. Nothing stayed static for 12 months.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Shady El-Refaie <span>/ Content Strategist</span></span>
+  <div class="footer-links">
+    <a href="https://shadyelrefaie.com" target="_blank">Website</a>
+    <a href="https://linkedin.com/in/shadyelrefaie" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill[data-width]').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width; }, 100);
+        });
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.bar-card').forEach(el => barObserver.observe(el));
+
+  const ringObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const ctr = document.getElementById('ctr-ring');
+        if (ctr) setTimeout(() => { ctr.style.strokeDashoffset = '260'; }, 200);
+        const conv = document.getElementById('conv-ring');
+        if (conv) setTimeout(() => { conv.style.strokeDashoffset = '239'; }, 200);
+        ringObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.gauge-card').forEach(el => ringObserver.observe(el));
+</script>
+</body>
+</html>
